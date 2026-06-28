@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>About — Aditya Makurwar</title>
+  <meta name="description" content="About Aditya Makurwar — AI/ML Engineer, dual degree student, startup founder.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@600&family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100..700,0..1" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --background: #131313; --surface-card: #171717; --surface-bright: #393939;
+      --text-primary: #FFFFFF; --on-surface-variant: #c0c6d6; --primary: #aac7ff;
+      --primary-container: #3e6fff; --border-glass: rgba(255,255,255,0.1);
+      --radius-card: 24px; --radius-pill: 9999px; --gutter: 32px;
+    }
+    body { font-family: 'Hanken Grotesk', sans-serif; background: var(--background); color: var(--text-primary); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    /* NAV */
+    .nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 50; background: rgba(19,19,19,0.85); backdrop-filter: blur(40px); border-bottom: 1px solid var(--border-glass); padding: 0 var(--gutter); }
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-size: 20px; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 16px; color: var(--on-surface-variant); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a.active { color: var(--text-primary); font-weight: 600; border-bottom: 1px solid var(--primary); }
+    .contact-btn { background: var(--primary-container); color: #fff; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 24px; border-radius: var(--radius-pill); text-decoration: none; transition: opacity .2s; }
+    .contact-btn:hover { opacity: .85; }
+
+    /* HERO */
+    .about-hero { padding: 160px var(--gutter) 80px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
+    .hero-text h1 { font-size: clamp(56px, 9vw, 120px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 24px; }
+    .hero-text h1 em { font-style: italic; color: var(--primary); }
+    .hero-subtext { font-size: 18px; color: var(--on-surface-variant); line-height: 1.75; }
+    .hero-image { width: 100%; aspect-ratio: 1/1; border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--border-glass); background: #1a1a2e; }
+    .hero-image svg { width: 100%; height: 100%; display: block; }
+
+    /* PHOTO SECTION */
+    .photo-section { padding: 0 var(--gutter) 80px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .photo-card { border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--border-glass); aspect-ratio: 4/3; }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-card svg { width: 100%; height: 100%; display: block; }
+    .photo-label { padding: 14px 16px 0; text-align: center; font-size: 13px; color: var(--on-surface-variant); font-weight: 600; }
+
+    /* MINDSET */
+    .mindset-section { padding: 0 var(--gutter) 80px; max-width: 1200px; margin: 0 auto; }
+    .mindset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .mindset-card { background: rgba(23,23,23,0.8); backdrop-filter: blur(20px); border: 1px solid var(--border-glass); border-radius: var(--radius-card); padding: 48px; transition: border-color .25s; }
+    .mindset-card:hover { border-color: rgba(170,199,255,0.2); }
+    .mindset-icon { font-size: 36px; color: var(--primary); margin-bottom: 20px; display: block; }
+    .mindset-title { font-size: 22px; font-weight: 600; margin-bottom: 14px; }
+    .mindset-body { font-size: 15px; color: var(--on-surface-variant); line-height: 1.7; }
+
+    /* TIMELINE */
+    .timeline-section { padding: 0 var(--gutter) 160px; max-width: 1200px; margin: 0 auto; }
+    .section-title { font-size: clamp(40px, 6vw, 72px); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 64px; }
+    .timeline { position: relative; }
+    .timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border-glass); transform: translateX(-50%); }
+    .timeline-item { display: flex; margin-bottom: 64px; position: relative; }
+    .timeline-item.left { flex-direction: row; }
+    .timeline-item.right { flex-direction: row-reverse; }
+    .timeline-content { width: calc(50% - 48px); background: rgba(23,23,23,0.8); backdrop-filter: blur(20px); border: 1px solid var(--border-glass); border-radius: var(--radius-card); padding: 32px; }
+    .timeline-dot { width: 14px; height: 14px; background: var(--primary); border-radius: 50%; position: absolute; left: 50%; top: 32px; transform: translate(-50%, -50%); z-index: 2; box-shadow: 0 0 0 4px rgba(170,199,255,0.15); }
+    .timeline-year { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--primary); text-transform: uppercase; margin-bottom: 8px; }
+    .timeline-title { font-size: clamp(22px, 3vw, 32px); font-weight: 600; margin-bottom: 12px; letter-spacing: -0.01em; }
+    .timeline-desc { font-size: 15px; color: var(--on-surface-variant); line-height: 1.7; }
+
+    /* FOOTER */
+    .footer { border-top: 1px solid var(--border-glass); padding: 80px var(--gutter); text-align: center; }
+    .footer-logo { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 20px; }
+    .footer-social { display: flex; justify-content: center; gap: 2rem; margin-bottom: 20px; }
+    .footer-social a { font-size: 16px; color: var(--on-surface-variant); text-decoration: none; transition: color .2s; }
+    .footer-social a:hover { color: var(--text-primary); }
+    .footer-copy { font-size: 13px; color: #444; }
+
+    @media (max-width: 768px) {
+      .about-hero { grid-template-columns: 1fr; }
+      .photo-section, .mindset-grid { grid-template-columns: 1fr; }
+      .timeline-line { left: 24px; }
+      .timeline-item { flex-direction: column !important; padding-left: 56px; }
+      .timeline-content { width: 100%; }
+      .timeline-dot { left: 24px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="index.html" class="logo">DS/MATH</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="skills.html">Skills</a>
+        <a href="journey.html">Journey</a>
+        <a href="blog.html">Blog</a>
+        <a href="chat.html">Chat</a>
+      </div>
+      <a href="chat.html" class="contact-btn">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="about-hero">
+      <div class="hero-text">
+        <h1>Humanizing <em>Complexity.</em></h1>
+        <p class="hero-subtext">I'm a student in Data Science at Symbiosis Skills and Professional University and BSc Mathematics. I co-founded TruthSolid and Synaps. I build ML systems, analyze data, and ship products that solve real problems.</p>
+      </div>
+      <div class="hero-image">
+        <!-- Profile SVG illustration — replace src with your actual photo when ready -->
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="400" fill="#1a1a2e"/>
+          <!-- background grid -->
+          <line x1="0" y1="100" x2="400" y2="100" stroke="#1f2a4a" stroke-width="1"/>
+          <line x1="0" y1="200" x2="400" y2="200" stroke="#1f2a4a" stroke-width="1"/>
+          <line x1="0" y1="300" x2="400" y2="300" stroke="#1f2a4a" stroke-width="1"/>
+          <line x1="100" y1="0" x2="100" y2="400" stroke="#1f2a4a" stroke-width="1"/>
+          <line x1="200" y1="0" x2="200" y2="400" stroke="#1f2a4a" stroke-width="1"/>
+          <line x1="300" y1="0" x2="300" y2="400" stroke="#1f2a4a" stroke-width="1"/>
+          <!-- avatar circle -->
+          <circle cx="200" cy="155" r="72" fill="#232b4a" stroke="#aac7ff" stroke-width="2"/>
+          <!-- face placeholder -->
+          <circle cx="200" cy="140" r="32" fill="#3a4a7a"/>
+          <ellipse cx="200" cy="210" rx="52" ry="30" fill="#3a4a7a"/>
+          <!-- initials -->
+          <text x="200" y="155" fill="#aac7ff" font-size="36" font-weight="700" font-family="sans-serif" text-anchor="middle" dominant-baseline="middle">AM</text>
+          <!-- floating badges -->
+          <rect x="22" y="22" width="90" height="28" rx="14" fill="#0d1533" stroke="#3e6fff" stroke-width="1"/>
+          <text x="67" y="40" fill="#aac7ff" font-size="11" font-family="sans-serif" text-anchor="middle">TruthSolid ⚡</text>
+          <rect x="288" y="22" width="80" height="28" rx="14" fill="#0d1533" stroke="#3e6fff" stroke-width="1"/>
+          <text x="328" y="40" fill="#aac7ff" font-size="11" font-family="sans-serif" text-anchor="middle">Synaps 🔗</text>
+          <!-- bottom hint -->
+          <text x="200" y="370" fill="#2a3a5a" font-size="11" font-family="Inter,sans-serif" text-anchor="middle" letter-spacing="2">ADD YOUR PHOTO</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- PHOTO CARDS -->
+    <section class="photo-section">
+
+      <!-- Card 1: Symbiosis SSPU campus image -->
+      <div>
+        <div class="photo-card">
+          <!-- REPLACE THIS SRC with your actual image URL -->
+          <!-- Download the image from Google, upload to a service like imgur.com, then paste the link here -->
+          <img src="https://content.jdmagicbox.com/comp/pune/s9/020pxx20.xx20.180807132322.b6s9/catalogue/symbiosis-skills-and-open-university-kiwale-pune-institutes-for-be-yrkxi9k5b5.jpg" alt="Symbiosis Skills and Professional University campus">
+        </div>
+        <p class="photo-label">My University — Symbiosis SSPU</p>
+      </div>
+
+      <!-- Card 2: Building AI & data systems -->
+      <div>
+        <div class="photo-card">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="300" fill="#080f10"/>
+            <!-- neural network diagram -->
+            <!-- input layer -->
+            <circle cx="60" cy="80" r="14" fill="#0d2a20" stroke="#1d9e75" stroke-width="1.5"/>
+            <circle cx="60" cy="130" r="14" fill="#0d2a20" stroke="#1d9e75" stroke-width="1.5"/>
+            <circle cx="60" cy="180" r="14" fill="#0d2a20" stroke="#1d9e75" stroke-width="1.5"/>
+            <circle cx="60" cy="230" r="14" fill="#0d2a20" stroke="#1d9e75" stroke-width="1.5"/>
+            <!-- hidden layer 1 -->
+            <circle cx="160" cy="95" r="14" fill="#0a1a2e" stroke="#aac7ff" stroke-width="1.5"/>
+            <circle cx="160" cy="148" r="14" fill="#0a1a2e" stroke="#aac7ff" stroke-width="1.5"/>
+            <circle cx="160" cy="200" r="14" fill="#0a1a2e" stroke="#aac7ff" stroke-width="1.5"/>
+            <!-- hidden layer 2 -->
+            <circle cx="260" cy="110" r="14" fill="#0a1a2e" stroke="#aac7ff" stroke-width="1.5"/>
+            <circle cx="260" cy="170" r="14" fill="#0a1a2e" stroke="#aac7ff" stroke-width="1.5"/>
+            <!-- output -->
+            <circle cx="350" cy="148" r="18" fill="#0d2a20" stroke="#5dcaa5" stroke-width="2"/>
+            <text x="350" y="153" fill="#5dcaa5" font-size="10" font-family="monospace" text-anchor="middle">ŷ</text>
+            <!-- connections input→h1 -->
+            <line x1="74" y1="82" x2="146" y2="98" stroke="#1d9e75" stroke-width="0.8" opacity="0.5"/>
+            <line x1="74" y1="85" x2="146" y2="148" stroke="#1d9e75" stroke-width="0.8" opacity="0.3"/>
+            <line x1="74" y1="130" x2="146" y2="96" stroke="#1d9e75" stroke-width="0.8" opacity="0.4"/>
+            <line x1="74" y1="130" x2="146" y2="148" stroke="#1d9e75" stroke-width="0.8" opacity="0.5"/>
+            <line x1="74" y1="130" x2="146" y2="200" stroke="#1d9e75" stroke-width="0.8" opacity="0.3"/>
+            <line x1="74" y1="180" x2="146" y2="148" stroke="#1d9e75" stroke-width="0.8" opacity="0.4"/>
+            <line x1="74" y1="180" x2="146" y2="200" stroke="#1d9e75" stroke-width="0.8" opacity="0.5"/>
+            <line x1="74" y1="230" x2="146" y2="200" stroke="#1d9e75" stroke-width="0.8" opacity="0.4"/>
+            <!-- connections h1→h2 -->
+            <line x1="174" y1="96" x2="246" y2="112" stroke="#aac7ff" stroke-width="0.8" opacity="0.4"/>
+            <line x1="174" y1="96" x2="246" y2="170" stroke="#aac7ff" stroke-width="0.8" opacity="0.3"/>
+            <line x1="174" y1="148" x2="246" y2="112" stroke="#aac7ff" stroke-width="0.8" opacity="0.5"/>
+            <line x1="174" y1="148" x2="246" y2="170" stroke="#aac7ff" stroke-width="0.8" opacity="0.4"/>
+            <line x1="174" y1="200" x2="246" y2="170" stroke="#aac7ff" stroke-width="0.8" opacity="0.5"/>
+            <!-- connections h2→output -->
+            <line x1="274" y1="112" x2="332" y2="145" stroke="#5dcaa5" stroke-width="1.2" opacity="0.6"/>
+            <line x1="274" y1="170" x2="332" y2="152" stroke="#5dcaa5" stroke-width="1.2" opacity="0.6"/>
+            <!-- layer labels -->
+            <text x="60" y="268" fill="#1d9e75" font-size="9" font-family="Inter,sans-serif" text-anchor="middle">INPUT</text>
+            <text x="160" y="232" fill="#556080" font-size="9" font-family="Inter,sans-serif" text-anchor="middle">HIDDEN</text>
+            <text x="260" y="202" fill="#556080" font-size="9" font-family="Inter,sans-serif" text-anchor="middle">HIDDEN</text>
+            <text x="350" y="178" fill="#5dcaa5" font-size="9" font-family="Inter,sans-serif" text-anchor="middle">OUT</text>
+            <!-- metric badges -->
+            <rect x="280" y="20" width="100" height="24" rx="12" fill="#0a1a2e" stroke="#aac7ff" stroke-width="1"/>
+            <text x="330" y="36" fill="#aac7ff" font-size="10" font-family="Inter,sans-serif" font-weight="600" text-anchor="middle">AUC 0.94 ↑</text>
+            <rect x="20" y="20" width="110" height="24" rx="12" fill="#0a2a18" stroke="#1d9e75" stroke-width="1"/>
+            <text x="75" y="36" fill="#1d9e75" font-size="10" font-family="Inter,sans-serif" font-weight="600" text-anchor="middle">LOSS 0.08 ↓</text>
+            <!-- label -->
+            <rect x="0" y="265" width="400" height="35" fill="rgba(8,15,16,0.85)"/>
+            <text x="200" y="287" fill="#aac7ff" font-size="12" font-family="Inter,sans-serif" font-weight="600" text-anchor="middle" letter-spacing="1">BUILDING AI & DATA SYSTEMS</text>
+          </svg>
+        </div>
+        <p class="photo-label">What I do — building AI & data systems</p>
+      </div>
+
+    </section>
+
+    <!-- MINDSET -->
+    <section class="mindset-section">
+      <div class="mindset-grid">
+        <div class="mindset-card">
+          <span class="material-symbols-outlined mindset-icon">fingerprint</span>
+          <h3 class="mindset-title">Who I am</h3>
+          <p class="mindset-body">A dual-degree student who builds real ML systems while studying. Pursuing BCS Data Science (2nd year) and BCS Mathematics (1st year). Co-founder of TruthSolid and Synaps.</p>
+        </div>
+        <div class="mindset-card">
+          <span class="material-symbols-outlined mindset-icon">lightbulb</span>
+          <h3 class="mindset-title">What I believe</h3>
+          <p class="mindset-body">Theory and practice must go together. First-principles thinking, reproducible experiments, and code that solves actual problems. Math is the scaffolding — shipping is the goal.</p>
+        </div>
+        <div class="mindset-card">
+          <span class="material-symbols-outlined mindset-icon">explore</span>
+          <h3 class="mindset-title">What I'm curious about</h3>
+          <p class="mindset-body">Efficient ML architectures, quantitative finance, healthcare analytics, and AI that uses fewer resources. Currently exploring fraud detection research and synthetic data generation.</p>
+        </div>
+        <div class="mindset-card">
+          <span class="material-symbols-outlined mindset-icon">psychology</span>
+          <h3 class="mindset-title">How I think</h3>
+          <p class="mindset-body">Build fast, iterate faster. Prototype in Python, validate with data, deploy when it works. Every problem is a system — find the leverage point, apply the right model, measure the outcome.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section">
+      <h2 class="section-title">The Record</h2>
+      <div class="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <div class="timeline-year">2024 — Present</div>
+            <h3 class="timeline-title">Co-Founder, TruthSolid & Synaps</h3>
+            <p class="timeline-desc">Building two startups — TruthSolid for B2B web solutions and Synaps for AI-powered products. Leading product planning, client communication, and technical development.</p>
+          </div>
+          <div class="timeline-dot"></div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <div class="timeline-year">2023 — Present</div>
+            <h3 class="timeline-title">BCS Data Science, Symbiosis SSPU</h3>
+            <p class="timeline-desc">Second-year student. Coursework in ML, statistics, Python, SQL. Building projects in predictive analytics, fraud detection, and healthcare ML.</p>
+          </div>
+          <div class="timeline-dot"></div>
+        </div>
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <div class="timeline-year">2024 — Present</div>
+            <h3 class="timeline-title">BCS Mathematics</h3>
+            <p class="timeline-desc">First-year student. Strengthening foundations in probability, linear algebra, and statistical analysis for advanced ML work.</p>
+          </div>
+          <div class="timeline-dot"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-logo">DS/MATH</div>
+    <div class="footer-social">
+      <a href="https://github.com/adityamakurwar97-cyber" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+<a href="https://www.linkedin.com/in/aditya-makurwar-b05011372" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+<a href="https://x.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+
+<a href="https://www.instagram.com/ethen__huntt/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+    <p class="footer-copy">© 2024 Precision & Depth. Built with Mathematical Intent.</p>
+  </footer>
+</body>
+</html>

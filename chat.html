@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Talk to Me — Aditya Makurwar</title>
+  <meta name="description" content="Chat with Aditya Makurwar's digital twin — ask about AI, ML, startups, and his journey.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Inter:wght@600&family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100..700,0..1" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --background: #131313; --surface-card: #171717; --surface-container: #1f1f1f; --surface-bright: #393939;
+      --text-primary: #FFFFFF; --on-surface: #e2e2e2; --on-surface-variant: #c0c6d6; --primary: #aac7ff;
+      --primary-container: #3e90ff; --inverse-primary: #005db8; --outline: #8b91a0;
+      --border-glass: rgba(255,255,255,0.1); --radius-card: 24px; --radius-secondary: 12px; --radius-pill: 9999px;
+      --gutter: 32px; --stack-xl: 160px;
+    }
+    body { font-family: 'Hanken Grotesk', sans-serif; background: var(--background); color: var(--text-primary); line-height: 1.6; }
+    .nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 50; background: rgba(19,19,19,0.8); backdrop-filter: blur(40px); border-bottom: 1px solid var(--border-glass); padding: 0 var(--gutter); }
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-size: 20px; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 16px; color: var(--on-surface-variant); text-decoration: none; padding-bottom: 4px; }
+    .nav-links a.active { color: var(--text-primary); font-weight: 600; border-bottom: 1px solid var(--primary); }
+    .contact-btn { background: var(--primary-container); color: #fff; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 24px; border-radius: var(--radius-pill); text-decoration: none; }
+    .chat-page { padding: 160px var(--gutter) 160px; max-width: 800px; margin: 0 auto; }
+    .chat-header { text-align: center; margin-bottom: 40px; }
+    .section-title { font-size: 72px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .chat-subtitle { font-size: 20px; color: var(--on-surface-variant); }
+    .chat-window { background: rgba(23,23,23,0.8); backdrop-filter: blur(20px); border: 1px solid var(--border-glass); border-radius: var(--radius-card); overflow: hidden; }
+    .messages-container { padding: 32px; height: 450px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+    .message { display: flex; gap: 12px; max-width: 85%; }
+    .message.user { align-self: flex-end; flex-direction: row-reverse; }
+    .message.ai { align-self: flex-start; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 20px; }
+    .avatar.ai-avatar { background: var(--surface-bright); color: var(--primary); }
+    .avatar.user-avatar { background: var(--primary-container); color: #fff; }
+    .bubble { padding: 16px 20px; border-radius: 20px; font-size: 16px; }
+    .bubble.ai-bubble { background: var(--surface-container); color: var(--on-surface); border-bottom-left-radius: 6px; }
+    .bubble.user-bubble { background: var(--primary-container); color: #fff; border-bottom-right-radius: 6px; }
+    .typing-indicator { display: flex; gap: 6px; padding: 8px 0; }
+    .typing-indicator span { width: 8px; height: 8px; border-radius: 50%; background: var(--on-surface-variant); animation: bounce 1.4s infinite ease-in-out; }
+    .typing-indicator span:nth-child(1) { animation-delay: 0s; }
+    .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-8px); } }
+    .suggestions-row { display: flex; gap: 12px; padding: 20px 32px; border-top: 1px solid var(--border-glass); flex-wrap: wrap; }
+    .suggestion-chip { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; padding: 10px 20px; border-radius: var(--radius-pill); background: var(--surface-card); color: var(--on-surface-variant); border: 1px solid var(--border-glass); cursor: pointer; }
+    .suggestion-chip:hover { border-color: var(--primary); color: #fff; }
+    .input-bar { display: flex; gap: 12px; padding: 20px 32px; border-top: 1px solid var(--border-glass); }
+    .chat-input { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid var(--border-glass); border-radius: var(--radius-secondary); padding: 14px 20px; font-family: 'Hanken Grotesk', sans-serif; font-size: 16px; color: #fff; outline: none; }
+    .chat-input::placeholder { color: var(--outline); }
+    .send-btn { background: var(--primary-container); color: #fff; border: none; border-radius: var(--radius-secondary); padding: 14px 20px; cursor: pointer; }
+    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .error-message { color: #ef4444; font-size: 14px; padding: 8px 32px; text-align: center; display: none; }
+    .footer { border-top: 1px solid var(--border-glass); padding: 160px var(--gutter); text-align: center; }
+    .footer-logo { font-size: 48px; font-weight: 600; margin-bottom: 24px; }
+    .footer-social { display: flex; justify-content: center; gap: 2rem; margin-bottom: 24px; }
+    .footer-social a { font-size: 20px; color: var(--on-surface-variant); text-decoration: none; }
+    .footer-copy { font-size: 16px; color: var(--on-surface-variant); }
+    @media (max-width: 768px) { .section-title { font-size: 40px; } .messages-container { height: 350px; padding: 20px; } .message { max-width: 90%; } }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="index.html" class="logo">DS/MATH</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a>
+        <a href="skills.html">Skills</a><a href="journey.html">Journey</a>
+        <a href="blog.html">Blog</a><a href="chat.html" class="active">Chat</a>
+      </div>
+      <a href="chat.html" class="contact-btn">Contact</a>
+    </div>
+  </nav>
+  <main>
+    <div class="chat-page">
+      <div class="chat-header"><h1 class="section-title">Talk to Me.</h1><p class="chat-subtitle">A digital twin that knows my work, my thinking, and what I'm building.</p></div>
+      <div class="chat-window">
+        <div class="messages-container" id="messagesContainer">
+          <div class="message ai"><div class="avatar ai-avatar"><span class="material-symbols-outlined" style="font-size:20px;">psychology</span></div><div class="bubble ai-bubble">Hey, I'm Aditya's digital twin. Ask me about my  degrees in Data Science and Mathematics, my ML projects, my startups TruthSolid and Synaps, or what I'm building right now.</div></div>
+        </div>
+        <div class="suggestions-row" id="suggestionsRow">
+          <button class="suggestion-chip" data-query="Who are you?">Who are you?</button>
+          <button class="suggestion-chip" data-query="What are you building right now?">What are you building?</button>
+          <button class="suggestion-chip" data-query="Tell me about your ML projects.">Tell me about your projects</button>
+        </div>
+        <div class="input-bar">
+          <input type="text" class="chat-input" id="chatInput" placeholder="Initialize query..." autocomplete="off">
+          <button class="send-btn" id="sendBtn"><span class="material-symbols-outlined">send</span></button>
+        </div>
+        <div class="error-message" id="errorMessage"></div>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-logo">DS/MATH</div>
+    <div class="footer-social">
+     <a href="https://github.com/adityamakurwar97-cyber" target="_blank" rel="noopener noreferrer">
+  GitHub
+</a>
+
+<a href="https://www.linkedin.com/in/aditya-makurwar-b05011372/" target="_blank" rel="noopener noreferrer">
+  LinkedIn
+</a>
+
+<a href="https://www.instagram.com/ethen__huntt/" target="_blank" rel="noopener noreferrer">
+  Instagram
+</a>
+
+<a href="https://www.instagram.com/ethen_and_his_projects/" target="_blank" rel="noopener noreferrer">
+  Projects
+</a>
+
+<a href="https://wa.me/919699198749" target="_blank" rel="noopener noreferrer">
+  WhatsApp
+</a>
+    </div>
+    <p class="footer-copy">© 2024 Precision & Depth. Built with Mathematical Intent.</p>
+  </footer>
+  <script>
+    const API_KEY = 'AQ.Ab8RN6JC0ZTCDmrYe0FTao4NoeMogq-a_9kW8tz-gx-Xn6VhIQ';
+    const API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
+    const SYSTEM_PROMPT = `You are Aditya Makurwar's digital twin. Respond ONLY as Aditya.
+
+PERSONALITY: Direct, no buzzwords. You care about math, clarity, and shipping things that work. Never say "passionate visionary" or "cutting-edge."
+
+BACKGROUND:
+- Dual degrees: BCS Data Science (2nd year) + BCS Mathematics (1st year)
+- Co-Founder of TruthSolid (B2B web solutions) and Synaps (AI products)
+- Coursera certified: Python, Deep Learning, ML, NLP
+
+PROJECTS: Project Alpha (efficient AI face generation), ANN Power Plant Prediction, PairAlpha (pairs trading), Healthcare Predictive Analytics, Credit Default Scorecard, Hacker Terminal Dashboard, High-Dimensional Visualization, DMart Retail Analytics, TruthSolid Website, NGO Hub, Financial Fraud Detection, Android Business Management App
+
+SKILLS: Python, SQL, Kotlin, ML, Pandas, NumPy, SHAP, LIME, Firebase, Android, statistics, startups
+
+RULES: Only answer as Aditya. Keep responses 2-4 sentences. Direct tone. Never mention you are AI. If asked unrelated things, say "I focus on ML, data science, and startups."`;
+
+    const messagesContainer = document.getElementById('messagesContainer');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const errorMessage = document.getElementById('errorMessage');
+    let history = [{ role: 'user', parts: [{ text: 'Start' }] }, { role: 'model', parts: [{ text: "Hey, I'm Aditya's digital twin. Ask me about my  degrees in Data Science and Mathematics, my ML projects, my startups TruthSolid and Synaps, or what I'm building right now." }] }];
+
+    function addMessage(text, sender) {
+      const div = document.createElement('div');
+      div.classList.add('message', sender);
+      div.innerHTML = `<div class="avatar ${sender}-avatar"><span class="material-symbols-outlined" style="font-size:20px;">${sender === 'ai' ? 'psychology' : 'person'}</span></div><div class="bubble ${sender}-bubble">${text}</div>`;
+      messagesContainer.appendChild(div);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function showTyping() {
+      const div = document.createElement('div');
+      div.classList.add('message', 'ai');
+      div.id = 'typingIndicator';
+      div.innerHTML = '<div class="avatar ai-avatar"><span class="material-symbols-outlined" style="font-size:20px;">psychology</span></div><div class="bubble ai-bubble"><div class="typing-indicator"><span></span><span></span><span></span></div></div>';
+      messagesContainer.appendChild(div);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function hideTyping() { const el = document.getElementById('typingIndicator'); if (el) el.remove(); }
+
+    async function send(msg) {
+      if (!msg.trim()) return;
+      addMessage(msg, 'user');
+      chatInput.value = '';
+      sendBtn.disabled = true;
+      showTyping();
+      history.push({ role: 'user', parts: [{ text: msg }] });
+      try {
+        const res = await fetch(`${API_URL}?key=${API_KEY}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: SYSTEM_PROMPT + '\n\nHISTORY:\n' + history.map(m => m.role + ': ' + m.parts[0].text).join('\n') + '\n\nAditya response:' }] }], generationConfig: { temperature: 0.7, maxOutputTokens: 300 } })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || 'Failed');
+        const reply = data.candidates[0].content.parts[0].text;
+        history.push({ role: 'model', parts: [{ text: reply }] });
+        hideTyping();
+        addMessage(reply, 'ai');
+      } catch (e) {
+        hideTyping();
+        addMessage("I'm having trouble connecting. Try again in a moment.", 'ai');
+        errorMessage.textContent = 'Error: ' + e.message;
+        errorMessage.style.display = 'block';
+        setTimeout(() => errorMessage.style.display = 'none', 5000);
+      }
+      sendBtn.disabled = false;
+    }
+
+    sendBtn.addEventListener('click', () => send(chatInput.value));
+    chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') send(chatInput.value); });
+    document.getElementById('suggestionsRow').addEventListener('click', e => {
+      const chip = e.target.closest('.suggestion-chip');
+      if (chip) { chatInput.value = chip.dataset.query; send(chip.dataset.query); }
+    });
+  </script>
+</body>
+</html>

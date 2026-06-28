@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aditya Makurwar — AI/ML Engineer & Founder</title>
+  <meta name="description" content="Aditya Makurwar — AI/ML Engineer, Data Scientist, Startup Founder.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Inter:wght@600&family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100..700,0..1" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --background: #131313; --surface-card: #171717; --surface-container: #1f1f1f;
+      --text-primary: #FFFFFF; --on-surface-variant: #c0c6d6; --primary: #aac7ff;
+      --primary-container: #3e90ff; --inverse-primary: #005db8;
+      --border-glass: rgba(255,255,255,0.1); --radius-card: 24px; --radius-pill: 9999px;
+      --gutter: 32px; --stack-xl: 160px;
+    }
+    body { font-family: 'Hanken Grotesk', sans-serif; background: var(--background); color: var(--text-primary); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 50; background: rgba(19,19,19,0.8); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); border-bottom: 1px solid var(--border-glass); padding: 0 var(--gutter); }
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-size: 20px; font-weight: 700; letter-spacing: -0.04em; color: var(--text-primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 16px; color: var(--on-surface-variant); text-decoration: none; padding-bottom: 4px; }
+    .nav-links a.active { color: var(--text-primary); font-weight: 600; border-bottom: 1px solid var(--primary); }
+    .contact-btn { background: var(--primary-container); color: #fff; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 24px; border-radius: var(--radius-pill); text-decoration: none; }
+    .mobile-menu-btn { display: none; background: none; border: none; color: #fff; cursor: pointer; }
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 0 var(--gutter); max-width: 1200px; margin: 0 auto; position: relative; }
+    .ambient-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(170,199,255,0.05) 0%, transparent 70%); filter: blur(120px); pointer-events: none; }
+    .hero-content { position: relative; z-index: 2; max-width: 900px; }
+    h1 { font-size: 120px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 24px; }
+    .hero-subhead { font-size: 48px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; color: var(--on-surface-variant); margin-bottom: 48px; }
+    .cta-group { display: flex; gap: 24px; flex-wrap: wrap; }
+    .btn-primary { background: var(--primary-container); color: #fff; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 16px 32px; border-radius: var(--radius-pill); text-decoration: none; box-shadow: 0 0 20px rgba(62,144,255,0.2); display: inline-flex; align-items: center; gap: 8px; }
+    .btn-ghost { background: transparent; color: var(--on-surface-variant); font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 16px 32px; border-radius: var(--radius-pill); text-decoration: none; border: 1px solid var(--border-glass); display: inline-flex; align-items: center; gap: 8px; }
+    .statement-section { padding: var(--stack-xl) var(--gutter); max-width: 1200px; margin: 0 auto; }
+    .statement-card { background: rgba(23,23,23,0.8); backdrop-filter: blur(20px); border: 1px solid var(--border-glass); border-radius: var(--radius-card); padding: 64px; text-align: center; box-shadow: 0 8px 40px rgba(0,0,0,0.4); max-width: 800px; margin: 0 auto; }
+    .statement-icon { font-size: 48px; color: var(--primary); margin-bottom: 24px; }
+    .statement-title { font-size: 48px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 24px; }
+    .statement-body { font-size: 20px; color: var(--on-surface-variant); }
+    .footer { border-top: 1px solid var(--border-glass); padding: var(--stack-xl) var(--gutter); text-align: center; }
+    .footer-logo { font-size: 48px; font-weight: 600; margin-bottom: 24px; }
+    .footer-social { display: flex; justify-content: center; gap: 2rem; margin-bottom: 24px; flex-wrap: wrap; }
+    .footer-social a { font-size: 20px; color: var(--on-surface-variant); text-decoration: none; }
+    .footer-copy { font-size: 16px; color: var(--on-surface-variant); }
+    @media (max-width: 768px) { .nav-links { display: none; } .mobile-menu-btn { display: block; } h1 { font-size: 64px; } .hero-subhead { font-size: 32px; } .statement-card { padding: 40px 24px; } .statement-title { font-size: 36px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="index.html" class="logo">DS/MATH</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="journey.html">Journey</a>
+        <a href="blog.html">Blog</a>
+        <a href="chat.html">Chat</a>
+      </div>
+      <a href="chat.html" class="contact-btn">Contact</a>
+    </div>
+  </nav>
+  <main>
+    <section class="hero">
+      <div class="ambient-glow"></div>
+      <div class="hero-content">
+        <h1>Aditya.</h1>
+        <p class="hero-subhead">AI/ML Engineer · Data Scientist · Founder. Building AI. Learning constantly.</p>
+        <div class="cta-group">
+          <a href="chat.html" class="btn-primary">Talk to Me →</a>
+          <a href="journey.html" class="btn-ghost">Explore My Journey →</a>
+        </div>
+      </div>
+    </section>
+    <section class="statement-section">
+      <div class="statement-card">
+        <span class="material-symbols-outlined statement-icon">function</span>
+        <h2 class="statement-title">Precision meets depth</h2>
+        <p class="statement-body">I build machine learning systems, startups, and tools that solve real problems. Pursuing dual degrees BSC in Data Science and  BSC in Mathematics . Co-founder of TruthSolid and Synaps.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-logo">DS/MATH</div>
+    <div class="footer-social">
+      <a href="https://github.com/adityamakurwar97-cyber" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/aditya-makurwar-b05011372" target="_blank">LinkedIn</a>
+      <a href="https://twitter.com/adityamakurwar" target="_blank">Twitter</a>
+      <a href="https://www.instagram.com/ethen__huntt/" target="_blank">Instagram</a>
+    </div>
+    <p class="footer-copy">© 2024 Precision & Depth. Built with Mathematical Intent.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Projects — Aditya Makurwar</title>
+  <meta name="description" content="Aditya Makurwar's projects — AI, ML, data science, and startup builds.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Inter:wght@600&family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100..700,0..1" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --background: #131313; --surface-card: #171717; --surface-container: #1f1f1f; --surface-bright: #393939;
+      --text-primary: #FFFFFF; --on-surface-variant: #c0c6d6; --primary: #aac7ff;
+      --primary-container: #3e90ff; --inverse-primary: #005db8;
+      --border-glass: rgba(255,255,255,0.1); --radius-card: 24px; --radius-pill: 9999px;
+      --gutter: 32px; --stack-xl: 160px; --stack-lg: 80px;
+    }
+    body { font-family: 'Hanken Grotesk', sans-serif; background: var(--background); color: var(--text-primary); line-height: 1.6; }
+    .nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 50; background: rgba(19,19,19,0.8); backdrop-filter: blur(40px); border-bottom: 1px solid var(--border-glass); padding: 0 var(--gutter); }
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-size: 20px; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 16px; color: var(--on-surface-variant); text-decoration: none; padding-bottom: 4px; }
+    .nav-links a.active { color: var(--text-primary); font-weight: 600; border-bottom: 1px solid var(--primary); }
+    .contact-btn { background: var(--primary-container); color: #fff; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 24px; border-radius: var(--radius-pill); text-decoration: none; }
+    .projects-hero { padding: 160px var(--gutter) 80px; max-width: 1200px; margin: 0 auto; }
+    h1 { font-size: 120px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 24px; }
+    .hero-sub { font-size: 20px; color: var(--on-surface-variant); max-width: 600px; }
+    .filter-bar { padding: 0 var(--gutter); max-width: 1200px; margin: 0 auto 40px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .filter-chip { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 20px; border-radius: var(--radius-pill); border: 1px solid var(--border-glass); background: var(--surface-card); color: var(--on-surface-variant); cursor: pointer; }
+    .filter-chip.active { background: var(--primary-container); color: #fff; border-color: var(--primary-container); }
+    .projects-grid { padding: 0 var(--gutter) 160px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .project-card { background: rgba(23,23,23,0.8); backdrop-filter: blur(20px); border: 1px solid var(--border-glass); border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; }
+    .project-cover { height: 160px; background: var(--surface-bright); position: relative; display: flex; align-items: flex-start; justify-content: flex-end; padding: 16px; }
+    .project-cover img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cover-tag { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; border-radius: var(--radius-pill); background: rgba(23,23,23,0.9); color: #e2e2e2; border: 1px solid var(--border-glass); position: relative; z-index: 2; }
+    .project-body { padding: 28px; display: flex; flex-direction: column; flex: 1; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tag { font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--surface-container); color: var(--on-surface-variant); border: 1px solid var(--border-glass); }
+    .project-title { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 10px; }
+    .project-desc { font-size: 15px; color: var(--on-surface-variant); margin-bottom: 16px; flex: 1; }
+    .tech-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .tech-tag { font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--surface-bright); color: #e2e2e2; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; }
+    .view-link { font-size: 15px; font-weight: 600; color: var(--primary); text-decoration: none; }
+    .github-icon { color: var(--on-surface-variant); text-decoration: none; }
+    .footer { border-top: 1px solid var(--border-glass); padding: 160px var(--gutter); text-align: center; }
+    .footer-logo { font-size: 48px; font-weight: 600; margin-bottom: 24px; }
+    .footer-social { display: flex; justify-content: center; gap: 2rem; margin-bottom: 24px; }
+    .footer-social a { font-size: 20px; color: var(--on-surface-variant); text-decoration: none; }
+    .footer-copy { font-size: 16px; color: var(--on-surface-variant); }
+    @media (max-width: 1024px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 80px; } }
+    @media (max-width: 768px) { .projects-grid { grid-template-columns: 1fr; } h1 { font-size: 64px; } .project-title { font-size: 22px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="index.html" class="logo">DS/MATH</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a><a href="about.html">About</a>
+        <a href="projects.html" class="active">Projects</a><a href="journey.html">Journey</a>
+        <a href="blog.html">Blog</a><a href="chat.html">Chat</a>
+      </div>
+      <a href="chat.html" class="contact-btn">Contact</a>
+    </div>
+  </nav>
+  <main>
+    <section class="projects-hero"><h1>The Lab.</h1><p class="hero-sub">Experimental builds, shipped models, and data systems that taught me how AI works in practice.</p></section>
+    <div class="filter-bar">
+      <button class="filter-chip active" data-filter="all">All</button>
+      <button class="filter-chip" data-filter="deep-learning">Deep Learning</button>
+      <button class="filter-chip" data-filter="machine-learning">Machine Learning</button>
+      <button class="filter-chip" data-filter="data-science">Data Science</button>
+      <button class="filter-chip" data-filter="quant">Quantitative</button>
+      <button class="filter-chip" data-filter="startup">Startup</button>
+    </div>
+    <section class="projects-grid">
+      <!-- Project Alpha - Deep Learning -->
+      <article class="project-card" data-category="deep-learning">
+        <div class="project-cover">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop&auto=format" alt="AI neural network visualization">
+          <span class="cover-tag">Deep Learning</span>
+        </div>
+        <div class="project-body">
+          <div class="tag-row"><span class="tag">AI</span><span class="tag">Efficiency</span></div>
+          <h2 class="project-title">Project Alpha</h2>
+          <p class="project-desc">AI that uses significantly fewer tokens to generate production-ready faces. Efficient transformer architecture.</p>
+          <div class="tech-stack"><span class="tech-tag">PyTorch</span><span class="tech-tag">Transformers</span><span class="tech-tag">Python</span></div>
+          <div class="card-footer"><a href="#" class="view-link">View →</a><a href="https://github.com/adityamakurwar" class="github-icon" target="_blank">⌂</a></div>
+        </div>
+      </article>
+      
+      <!-- ANN Power Plant - Deep Learning -->
+      <article class="project-card" data-category="deep-learning">
+        <div class="project-cover">
+          <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600&h=400&fit=crop&auto=format" alt="Power plant industrial">
+          <span class="cover-tag">Deep Learning</span>
+        </div>
+        <div class="project-body">
+          <div class="tag-row"><span class="tag">ANN</span><span class="tag">Energy</span></div>
+          <h2 class="project-title">ANN Power Plant Prediction</h2>
+          <p class="project-desc">Neural network for energy output prediction from plant parameters. Full pipeline with evaluation.</p>
+          <div class="tech-stack"><span class="tech-tag">TensorFlow</span><span class="tech-tag">Keras</span><span class="tech-tag">NumPy</span></div>
+          <div class="card-footer"><a href="#" class="view-link">View →</a><a href="https://github.com/adityamakurwar" class="github-icon" target="_blank">⌂</a></div>
+        </div>
+      </article>
+      
+      <!-- PairAlpha - Quantitative -->
+      <article class="project-card" data-category="quant">
+        <div class="project-cover">
+          <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&h=400&fit=crop&auto=format" alt="Stock market trading data">
+          <span class="cover-tag">Quantitative</span>
+        </div>
+        <div class="project-body">
+          <div class="tag-row"><span class="tag">Trading</span><span class="tag">Statistics</span></div>
+          <h2 class="project-title">PairAlpha</h2>
+          <p class="project-desc">Pairs trading strategies using cointegration and mean reversion. Z-scores, signals, performance evaluation.</p>
+          <div class="tech-stack"><span class="tech-tag">Python</span><span class="tech-tag">Pandas</span><span class="tech-tag">Statsmodels</span></div>
+          <div class="card-footer"><a href="#" class="view-link">View →</a><a href="https://github.com/adityamakurwar" class="github-icon" target="_blank">⌂</a></div>
+        </div>
+      </article>
+      
+      <!-- Healthcare ML - Machine Learning -->
+      <article class="project-card" data-category="machine-learning">
+        <div class="project-cover">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop&auto=format" alt="Healthcare data analysis">
+          <span class="cover-tag">Machine Learning</span>
+        </div>
+        <div class="project-body">
+          <div class="tag-row"><span class="tag">Healthcare</span><span class="tag">Classification</span></div>
+          <h2 class="project-title">Healthcare Predictive Analytics</h2>
+          <p class="project-desc">Chronic disease risk prediction using K-Means, Logistic Regression, and Neural Networks.</p>
+          <div class="tech-stack"><span class="tech-tag">scikit-learn</span><span class="tech-tag">Pandas</span><span class="tech-tag">SHAP</span></div>
+          <div class="card-footer"><a href="#" class="view-link">View →</a><a href="https://github.com/adityamakurwar" class="github-icon" target="_blank">⌂</a></div>
+        </div>
+      </article>
+      
+      <!-- Credit Scorecard - Machine Learning -->
+      <article class="project-card" data-category="machine-learning">
+        <div class="project-cover">
+          <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=600&h=400&fit=crop&auto=format" alt="Credit card finance">
+          <span class="cover-tag">Machine Learning</span>
+        </div>
+        <div class="project-body">
+          <div class="tag-row"><span class="tag">Risk</span><span class="tag">Finance</span></div>
+          <h2 class="project-title">Credit Default Scorecard</h2>
+          <p class="project-desc">Credit risk model using WOE feature engineering and Logistic Regression. Regulatory-compliant.</p>
+          <div class="tech-stack"><span class="tech-tag">Python</span><span class="tech-tag">scikit-learn</span><span class="tech-tag">WOE</span></div>
+          <div class="card-footer"><a href="#" class="view-link">View →</a><a href="https://github.com/adityamakurwar" class="github-icon" target="_blank">⌂</a></div>
+        </div>
+      </article>
+      
+      <!-- Hacker Terminal - Data Science -->
+      <article class="project-card" data-category="data-science">
+        <div class="project-cover">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop&auto=format" alt="Code terminal screen">
+          <span class="cover-tag">Data Science</span>
+        </div>
+        <div class="project-body">
+          <div class="tag-row"><span class="tag">DevOps</span><span class="tag">CLI</span></div>
+          <h2 class="project-title">Hacker Terminal Dashboard</h2>
+          <p class="project-desc">Real-time system monitoring dashboard — CPU, RAM, disk, network in a hacker-themed CLI.</p>
+          <div class="tech-stack"><span class="tech-tag">Python</span><span class="tech-tag">psutil</span><span class="tech-tag">Rich</span></div>
+          <div class="card-footer"><a href="#" class="view-link">View →</a><a href="https://github.com/adityamakurwar" class="github-icon" target="_blank">⌂</a></div>
+        </div>
+      </article>
+      
+      <!-- High-D Viz - Data Science -->
+      <article class="project-card" data-category="data-science">
+        <div class="project-cover">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop&auto=format" alt="Data visualization abstract">
+          <span class="cover-tag">Data Science</span>
+        </div>
+        <div class="project-body">
+          <div class="tag-row"><span class="tag">Viz</span><span class="tag">PCA</span></div>
+          <h2 class="project-title">High-Dimensional Visualization</h2>
+          <p class="project-desc">PCA, t-SNE, and UMAP for visualizing high-dimensional datasets in 2D/3D for EDA.</p>
+          <div class="tech-stack"><span class="tech-tag">scikit-learn</span><span class="tech-tag">UMAP</span><span class="tech-tag">Plotly</span></div>
+          <div class="card-footer"><a href="#" class="view-link">View →</a><a href="https://github.com/adityamakurwar" class="github-icon" target="_blank">⌂</a></div>
+        </div>
+      </article>
+      
+      <!-- DMart SQL - Data Science -->
+      <article class="project-card" data-category="data-science">
+        <div class="project-cover">
+          <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=600&h=400&fit=crop&auto=format" alt="Retail store analytics">
+          <span class="cover-tag">Data Science</span>
+        </div>
+        <div class="project-body">
+          <div class="tag-row"><span class="tag">SQL</span><span class="tag">Retail</span></div>
+          <h2 class="project-title">DMart Retail Analytics System</h2>
+          <p class="project-desc">MySQL-based sales and inventory analytics with BI reporting and database design.</p>
+          <div class="tech-stack"><span class="tech-tag">MySQL</span><span class="tech-tag">SQL</span><span class="tech-tag">BI</span></div>
+          <div class="card-footer"><a href="#" class="view-link">View →</a><a href="https://github.com/adityamakurwar" class="github-icon" target="_blank">⌂</a></div>
+        </div>
+      </article>
+      
+      <!-- TruthSolid - Startup -->
+      <article class="project-card" data-category="startup">
+        <div class="project-cover">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&auto=format" alt="Business website design">
+          <span class="cover-tag">Startup</span>
+        </div>
+        <div class="project-body">
+          <div class="tag-row"><span class="tag">B2B</span><span class="tag">Web</span></div>
+          <h2 class="project-title">TruthSolid Website</h2>
+          <p class="project-desc">Company website and B2B landing page showcasing services and branding.</p>
+          <div class="tech-stack"><span class="tech-tag">JavaScript</span><span class="tech-tag">HTML/CSS</span><span class="tech-tag">Firebase</span></div>
+          <div class="card-footer"><a href="#" class="view-link">View →</a><a href="https://github.com/adityamakurwar" class="github-icon" target="_blank">⌂</a></div>
+        </div>
+      </article>
+      
+      <!-- NGO Hub - Startup -->
+      <article class="project-card" data-category="startup">
+        <div class="project-cover">
+          <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600&h=400&fit=crop&auto=format" alt="Volunteer community work">
+          <span class="cover-tag">Startup</span>
+        </div>
+        <div class="project-body">
+          <div class="tag-row"><span class="tag">AI</span><span class="tag">Social</span></div>
+          <h2 class="project-title">NGO Hub</h2>
+          <p class="project-desc">AI-powered volunteer allocation platform matching volunteers with NGOs by skills and location.</p>
+          <div class="tech-stack"><span class="tech-tag">Python</span><span class="tech-tag">Firebase</span><span class="tech-tag">Kotlin</span></div>
+          <div class="card-footer"><a href="#" class="view-link">View →</a><a href="https://github.com/adityamakurwar" class="github-icon" target="_blank">⌂</a></div>
+        </div>
+      </article>
+      
+      <!-- Fraud Detection - Research/Machine Learning -->
+      <article class="project-card" data-category="machine-learning">
+        <div class="project-cover">
+          <img src="https://images.unsplash.com/photo-1633158829585-23ba8f7c8caf?w=600&h=400&fit=crop&auto=format" alt="Fraud detection security">
+          <span class="cover-tag">Research</span>
+        </div>
+        <div class="project-body">
+          <div class="tag-row"><span class="tag">Finance</span><span class="tag">ML</span></div>
+          <h2 class="project-title">Financial Fraud Detection</h2>
+          <p class="project-desc">Fraud pattern detection with classification models and SHAP/LIME explainability.</p>
+          <div class="tech-stack"><span class="tech-tag">Python</span><span class="tech-tag">SHAP</span><span class="tech-tag">LIME</span></div>
+          <div class="card-footer"><a href="#" class="view-link">View →</a><a href="https://github.com/adityamakurwar" class="github-icon" target="_blank">⌂</a></div>
+        </div>
+      </article>
+      
+      <!-- Android App - Startup -->
+      <article class="project-card" data-category="startup">
+        <div class="project-cover">
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop&auto=format" alt="Mobile app development">
+          <span class="cover-tag">Startup</span>
+        </div>
+        <div class="project-body">
+          <div class="tag-row"><span class="tag">Android</span><span class="tag">Kotlin</span></div>
+          <h2 class="project-title">Business Management App</h2>
+          <p class="project-desc">Android app with Kotlin, Jetpack Compose, Firebase Auth, and Firestore.</p>
+          <div class="tech-stack"><span class="tech-tag">Kotlin</span><span class="tech-tag">Jetpack Compose</span><span class="tech-tag">Firebase</span></div>
+          <div class="card-footer"><a href="#" class="view-link">View →</a><a href="https://github.com/adityamakurwar" class="github-icon" target="_blank">⌂</a></div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-logo">DS/MATH</div>
+    <div class="footer-social">
+      <a href="https://github.com/adityamakurwar97-cyber" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+<a href="https://www.linkedin.com/in/aditya-makurwar-b05011372" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+<a href="https://x.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+
+<a href="https://www.instagram.com/ethen__huntt/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+    <p class="footer-copy">© 2024 Precision & Depth. Built with Mathematical Intent.</p>
+  </footer>
+  <script>
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const filter = chip.dataset.filter;
+        document.querySelectorAll('.project-card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category.includes(filter)) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

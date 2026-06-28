@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Journey — Aditya Makurwar</title>
+  <meta name="description" content="Aditya Makurwar's journey — dual degree student, startup founder, AI/ML engineer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Inter:wght@600&family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100..700,0..1" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --background: #131313; --surface-card: #171717; --surface-bright: #393939;
+      --text-primary: #FFFFFF; --on-surface-variant: #c0c6d6; --primary: #aac7ff;
+      --primary-container: #3e90ff; --inverse-primary: #005db8;
+      --border-glass: rgba(255,255,255,0.1); --radius-card: 24px; --radius-pill: 9999px;
+      --gutter: 32px; --stack-xl: 160px; --stack-lg: 80px;
+    }
+    body { font-family: 'Hanken Grotesk', sans-serif; background: var(--background); color: var(--text-primary); line-height: 1.6; }
+    .nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 50; background: rgba(19,19,19,0.8); backdrop-filter: blur(40px); border-bottom: 1px solid var(--border-glass); padding: 0 var(--gutter); }
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-size: 20px; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 16px; color: var(--on-surface-variant); text-decoration: none; padding-bottom: 4px; }
+    .nav-links a.active { color: var(--text-primary); font-weight: 600; border-bottom: 1px solid var(--primary); }
+    .contact-btn { background: var(--primary-container); color: #fff; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 24px; border-radius: var(--radius-pill); text-decoration: none; }
+    .journey-hero { padding: 160px var(--gutter) 80px; max-width: 1200px; margin: 0 auto; }
+    h1 { font-size: 120px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 24px; }
+    .hero-sub { font-size: 20px; color: var(--on-surface-variant); max-width: 600px; }
+    .timeline-section { padding: 0 var(--gutter) 160px; max-width: 1200px; margin: 0 auto; position: relative; }
+    .timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border-glass); transform: translateX(-50%); }
+    .timeline-item { display: flex; margin-bottom: 64px; position: relative; }
+    .timeline-item.left { flex-direction: row; } .timeline-item.right { flex-direction: row-reverse; }
+    .timeline-dot { width: 16px; height: 16px; background: var(--primary); border-radius: 50%; position: absolute; left: 50%; top: 32px; transform: translate(-50%,-50%); z-index: 2; }
+    .timeline-card { width: calc(50% - 48px); background: rgba(23,23,23,0.8); backdrop-filter: blur(20px); border: 1px solid var(--border-glass); border-radius: var(--radius-card); padding: 40px; }
+    .date-range { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-surface-variant); margin-bottom: 12px; }
+    .role-company { font-size: 32px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 16px; }
+    .role-desc { font-size: 16px; color: var(--on-surface-variant); margin-bottom: 20px; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tech-tag { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; padding: 6px 14px; border-radius: var(--radius-pill); background: var(--surface-bright); color: #e2e2e2; border: 1px solid var(--border-glass); }
+    .footer { border-top: 1px solid var(--border-glass); padding: 160px var(--gutter); text-align: center; }
+    .footer-logo { font-size: 48px; font-weight: 600; margin-bottom: 24px; }
+    .footer-social { display: flex; justify-content: center; gap: 2rem; margin-bottom: 24px; }
+    .footer-social a { font-size: 20px; color: var(--on-surface-variant); text-decoration: none; }
+    .footer-copy { font-size: 16px; color: var(--on-surface-variant); }
+    @media (max-width: 768px) {
+      h1 { font-size: 64px; }
+      .timeline-line { left: 24px; }
+      .timeline-item { flex-direction: column; padding-left: 64px; }
+      .timeline-card { width: 100%; }
+      .timeline-dot { left: 24px; }
+      .role-company { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="index.html" class="logo">DS/MATH</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a>
+        <a href="skills.html">Skills</a><a href="journey.html" class="active">Journey</a>
+        <a href="blog.html">Blog</a><a href="chat.html">Chat</a>
+      </div>
+      <a href="chat.html" class="contact-btn">Contact</a>
+    </div>
+  </nav>
+  <main>
+    <section class="journey-hero"><h1>The Record.</h1><p class="hero-sub">Every role, every project, every lesson that shaped how I build today.</p></section>
+    <div class="timeline-section">
+      <div class="timeline-line"></div>
+      <div class="timeline-item left"><div class="timeline-card"><div class="date-range">2024 — Present</div><h2 class="role-company">Co-Founder, Project Alpha ,TruthSolid & Synaps</h2><p class="role-desc">Building two startups simultaneously. TruthSolid delivers B2B web solutions. Synaps focuses on AI-powered products. Leading product planning, client communication, and all technical development.</p><div class="tech-tags"><span class="tech-tag">JavaScript</span><span class="tech-tag">Firebase</span><span class="tech-tag">Python</span><span class="tech-tag">Kotlin</span></div></div><div class="timeline-dot"></div></div>
+      <div class="timeline-item right"><div class="timeline-card"><div class="date-range">2024 — Present</div><h2 class="role-company">BCS Mathematics,</h2><p class="role-desc">First-year student pursuing a second degree in Mathematics. Strengthening foundations in probability, linear algebra, and statistical analysis for advanced ML work.</p><div class="tech-tags"><span class="tech-tag">Probability</span><span class="tech-tag">Linear Algebra</span><span class="tech-tag">Statistics</span></div></div><div class="timeline-dot"></div></div>
+      <div class="timeline-item left"><div class="timeline-card"><div class="date-range">2023 — Present</div><h2 class="role-company">BCS Data Science, Symbiosis SSPU</h2><p class="role-desc">Second-year student. Coursework in machine learning, Python, SQL, statistics, and data analysis. Building projects in predictive analytics, fraud detection, healthcare ML, and quantitative finance.</p><div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag">SQL</span><span class="tech-tag">ML</span><span class="tech-tag">Pandas</span></div></div><div class="timeline-dot"></div></div>
+      <div class="timeline-item right"><div class="timeline-card"><div class="date-range">2024</div><h2 class="role-company">Coursera Certifications</h2><p class="role-desc">Completed professional certifications in Python, Deep Learning, Machine Learning, and Natural Language Processing. Applied all learnings directly to building real projects and startup products.</p><div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag">Deep Learning</span><span class="tech-tag">ML</span><span class="tech-tag">NLP</span></div></div><div class="timeline-dot"></div></div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-logo">DS/MATH</div>
+    <div class="footer-social">
+      <a href="https://github.com/adityamakurwar97-cyber" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+<a href="https://www.linkedin.com/in/aditya-makurwar-b05011372" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+<a href="https://x.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+
+<a href="https://www.instagram.com/ethen__huntt/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+    <p class="footer-copy">© 2024 Precision & Depth. Built with Mathematical Intent.</p>
+  </footer>
+</body>
+</html>
